@@ -1,0 +1,19 @@
+{
+  "memos": [
+    {
+      "id": "4c17cb23-9bbb-4998-bbe9-f7adf6af4baf",
+      "name": "メモ4",
+      "text": "掃除"
+    },
+    {
+      "id": "6c32b042-cc44-4909-80c8-fa6c6d6533ff",
+      "name": "メモ2",
+      "text": "お買い物\n・玉ねぎ\n・にんじん"
+    },
+    {
+      "id": "dd3df92a-bea1-4064-bd15-4cd4ce2e7f7a",
+      "name": "メモ3",
+      "text": "お洗濯あああ"
+    }
+  ]
+}

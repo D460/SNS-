@@ -1,0 +1,22 @@
+.bubble {
+  padding: 10px 15px;
+  border-radius: 15px;
+  position: relative;
+  border: none;
+}
+
+.bubble-right {
+  background-color: #dcf8c6; /* LINE風の薄緑 */
+  border-bottom-right-radius: 0;
+}
+
+.bubble-right::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 8px solid #dcf8c6;
+  border-top: 8px solid transparent;
+}
