@@ -1,44 +1,54 @@
 import React, { useState } from 'react';
 import { Form, Button } from 'react-bootstrap';
 
-type MemoType = {
-//   id: number;
-//   name: string;
-  text: string;
+type NewMemoType = {
+  title: string;
+  content: string;
 };
+
 type Props = {
-  handleAddMemo: (memo: MemoType) => void;
+  handleAddMemo: (memo: NewMemoType) => void;
 };
 
-const MemoForm = ({handleAddMemo}:Props) => {
-    const [text, setText] = useState("");
+const MemoForm = ({ handleAddMemo }: Props) => {
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
 
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-    if (text.trim() === "") return;
-        handleAddMemo({ text });
-        setText("");
-    };
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
 
+    if (title.trim() === "" || content.trim() === "") return;
 
-    return (
-        <div className="container-fluid">
-            <Form className="d-flex " onSubmit={handleSubmit}>
-                <Form.Group controlId="num1">
-                    <Form.Control
-                        type="text"
-                        value={text}
-                        onChange={(e) => setText(e.target.value)}
-                        placeholder="入力してください"
-                        className="flex-grow-1 me-2"
-                    />
-                </Form.Group>
-                <Button type="submit" variant="primary" className="ms-auto" style={{ writingMode: "vertical-rl", textAlign: "center" }} >
-                    送信
-                </Button>
-            </Form>
-        </div>
-    )
-}
+    handleAddMemo({ title, content });
 
-export default MemoForm
+    setTitle("");
+    setContent("");
+  };
+
+  return (
+    <div className="container-fluid">
+      <Form className="d-flex flex-column gap-2" onSubmit={handleSubmit}>
+        <Form.Control
+          type="text"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="タイトルを入力"
+        />
+
+        <Form.Control
+          as="textarea"
+          rows={2}
+          value={content}
+          onChange={(e) => setContent(e.target.value)}
+          placeholder="内容を入力"
+        />
+
+        <Button type="submit" variant="primary" className="align-self-end">
+          送信
+        </Button>
+      </Form>
+    </div>
+  );
+};
+
+export default MemoForm;
